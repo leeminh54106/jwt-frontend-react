@@ -25,7 +25,7 @@ function Login(props) {
                         <input type='text' className='form-control' placeholder='Email address or phone number' />
                         <input type='password' className='form-control' placeholder='password' />
                         <button className='btn btn-primary'>Login</button>
-                        <span className='text-center'><a className='forgot-password' href='#'>Forgot your password?</a></span>
+                        <span className='text-center'><a className='forgot-password' href='/#'>Forgot your password?</a></span>
                         <hr />
                         <div className='text-center'>
                             <button className='btn btn-success' onClick={() => handleNewAccount()}>

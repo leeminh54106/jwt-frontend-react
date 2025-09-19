@@ -1,11 +1,19 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useHistory } from "react-router-dom";
 import './Register.scss';
+import axios from 'axios';
+
 function Register(props) {
     let history = useHistory();
     const handleLogin = () => {
         history.push("/login");
     }
+    useEffect(() => {
+        fetch("https://jsonplaceholder.typicode.com/users")
+            .then(res => res.json())
+            .then(data => console.log("Fetch data:", data))
+            .catch(err => console.error("Fetch error:", err));
+    }, []);
     return (
         <div className='register-container'>
             <div className='container'>
