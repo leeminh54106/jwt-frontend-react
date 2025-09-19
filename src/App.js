@@ -1,4 +1,4 @@
-import Nav from './components/Navigation/Nav';
+// import Nav from './components/Navigation/Nav';
 import './App.scss';
 import {
   BrowserRouter as Router,
@@ -11,7 +11,7 @@ function App() {
 
     <Router>
       <div className="app-container">
-        <Nav />
+        {/* <Nav /> */}
         <Switch>
           <Route path="/news">
             new
