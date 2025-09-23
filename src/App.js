@@ -7,6 +7,8 @@ import {
 } from "react-router-dom";
 import Login from './components/Login/Login';
 import Register from './components/Register/Register';
+import { ToastContainer, Bounce } from 'react-toastify';
+
 function App() {
   return (
 
@@ -37,6 +39,19 @@ function App() {
           </Route>
         </Switch>
       </div>
+      <ToastContainer
+        position="bottom-center"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        transition={Bounce}
+      />
     </Router>
   );
 }
