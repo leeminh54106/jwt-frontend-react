@@ -11,6 +11,14 @@ function Register(props) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const defaultValidInput = {
+        isValidEmail: true,
+        isValidPhone: true,
+        isValidPassword: true,
+        isValidConfirmPassword: true
+    };
+    const [objectCheckInput, setObjectCheckInput] = useState(defaultValidInput);
+
 
     let history = useHistory();
     const handleLogin = () => {
@@ -19,8 +27,11 @@ function Register(props) {
 
     const handleRegister = () => {
         let check = isValidInputs();
-        let userData = { email, phone, username, password };
-        console.log(">>>> check userData: ", userData);
+        if (check) {
+            axios.post("http://localhost:8080/api/v1/register", {
+                email, phone, username, password
+            })
+        }
     }
 
     useEffect(() => {
@@ -28,30 +39,41 @@ function Register(props) {
         //     .then(res => res.json())
         //     .then(data => console.log("Fetch data:", data))
         //     .catch(err => console.error("Fetch error:", err));
+
+        // axios.get("http://localhost:8080/api/v1/test-api").then(data => {
+        //     console.log("check data axios: ", data)
+        // })
     }, []);
 
     const isValidInputs = () => {
+        setObjectCheckInput(defaultValidInput);
         if (!email) {
             toast.error("Email is required");
-            return false;
-        }
-        if (!phone) {
-            toast.error("Phone is required");
-            return false;
-        }
-        if (!password) {
-            toast.error("password is required");
-            return false;
-        }
-        if (password !== confirmPassword) {
-            toast.error("Your password is not the same");
+            setObjectCheckInput({ ...defaultValidInput, isValidEmail: false });
             return false;
         }
         let reg = /\S+@\S+\.\S+/;
         if (!reg.test(email)) {
             toast.error("Please enter a vaild email address");
+            setObjectCheckInput({ ...defaultValidInput, isValidEmail: false });
             return false;
         }
+        if (!phone) {
+            toast.error("Phone is required");
+            setObjectCheckInput({ ...defaultValidInput, isValidPhone: false });
+            return false;
+        }
+        if (!password) {
+            toast.error("password is required");
+            setObjectCheckInput({ ...defaultValidInput, isValidPassword: false });
+            return false;
+        }
+        if (password !== confirmPassword) {
+            toast.error("Your password is not the same");
+            setObjectCheckInput({ ...defaultValidInput, isValidConfirmPassword: false });
+            return false;
+        }
+
         return true;
     }
 
@@ -74,12 +96,12 @@ function Register(props) {
                         </div>
                         <div className='form-group'>
                             <label>Email:</label>
-                            <input type='text' className='form-control' placeholder='Email address or phone number'
+                            <input type='text' className={objectCheckInput.isValidEmail ? 'form-control' : 'form-control is-invalid'} placeholder='Email address or phone number'
                                 value={email} onChange={(event) => setEmail(event.target.value)} />
                         </div>
                         <div className='form-group'>
                             <label>Phone:</label>
-                            <input type='text' className='form-control' placeholder='Phone number'
+                            <input type='text' className={objectCheckInput.isValidPhone ? 'form-control' : 'form-control is-invalid'} placeholder='Phone number'
                                 value={phone} onChange={(event) => setPhone(event.target.value)} />
                         </div>
                         <div className='form-group'>
@@ -89,12 +111,12 @@ function Register(props) {
                         </div>
                         <div className='form-group'>
                             <label>Password:</label>
-                            <input type='password' className='form-control' placeholder='password'
+                            <input type='password' className={objectCheckInput.isValidPassword ? 'form-control' : 'form-control is-invalid'} placeholder='password'
                                 value={password} onChange={(event) => setPassword(event.target.value)} />
                         </div>
                         <div className='form-group'>
                             <label>Re-enter password:</label>
-                            <input type='password' className='form-control' placeholder='Re-enter password'
+                            <input type='password' className={objectCheckInput.isValidConfirmPassword ? 'form-control' : 'form-control is-invalid'} placeholder='Re-enter password'
                                 value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
                         </div>
                         <button className='btn btn-primary' onClick={() => handleRegister()}>Register</button>
