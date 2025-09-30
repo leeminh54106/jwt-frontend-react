@@ -1,4 +1,4 @@
-// import Nav from './components/Navigation/Nav';
+import Nav from './components/Navigation/Nav';
 import './App.scss';
 import {
   BrowserRouter as Router,
@@ -8,12 +8,26 @@ import {
 import Login from './components/Login/Login';
 import Register from './components/Register/Register';
 import { ToastContainer, Bounce } from 'react-toastify';
+import { Users } from './components/ManageUsers/Users';
+import { useEffect, useState } from 'react';
+import _ from 'lodash';
 
 function App() {
+  const [account, setAccount] = useState({});
+
+  useEffect(() => {
+    let session = sessionStorage.getItem('account');
+    if (session) {
+      setAccount(JSON.parse(session));
+    }
+  }, []);
   return (
 
     <Router>
       <div className="app-container">
+        {account && !_.isEmpty(account) && account.isAuthenticated
+          && <Nav />
+        }
         {/* <Nav /> */}
         <Switch>
           <Route path="/news">
@@ -30,6 +44,9 @@ function App() {
           </Route>
           <Route path="/Register">
             <Register />
+          </Route>
+          <Route path="/Users">
+            <Users />
           </Route>
           <Route path="/" exact>
             home
