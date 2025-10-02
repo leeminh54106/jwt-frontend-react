@@ -11,3 +11,7 @@ export const loginUser = (valueLogin, password) => {
         valueLogin, password
     })
 }
+
+export const fetchAllUser = () => {
+    return axios.get("http://localhost:8080/api/v1/user/read");
+}
