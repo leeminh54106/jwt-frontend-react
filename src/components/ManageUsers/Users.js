@@ -4,14 +4,22 @@ import './Users.scss';
 import { fetchAllUser, deleteUser } from '../../services/userService';
 import { toast } from 'react-toastify';
 import { ModalDelete } from './ModalDelete';
+import { ModalUser } from './ModalUser';
 
 export const Users = (props) => {
     const [listUsers, setListUsers] = useState([]);
     const [currentPage, setCurrentPage] = useState(1);
     const [currentLimit, setCurrentLimit] = useState(3);
     const [totalPages, setTotalPages] = useState(0);
+
+    //modal delete
     const [isShowModalDelete, setIsShowModalDelete] = useState(false);
     const [dataModal, setDataModal] = useState([]);
+
+    //modal update/create user
+    const [isShowModalUser, setIsShowModalUser] = useState(false);
+    const [actionModalUser, setActionModalUser] = useState("CREATE");
+    const [dataModalUser, setDataModalUser] = useState({});
 
     useEffect(() => {
         fetchUsers();
@@ -40,6 +48,7 @@ export const Users = (props) => {
         setDataModal({});
     }
 
+
     const confirmDeleteUser = async () => {
         let response = await deleteUser(dataModal);
         if (response && response.data.EC === 0) {
@@ -49,6 +58,18 @@ export const Users = (props) => {
         } else {
             toast.error(response.data.EM);
         }
+    }
+
+    const onHideModalUser = async () => {
+        setIsShowModalUser(false);
+        setDataModalUser({});
+        await fetchUsers();
+    }
+
+    const handleEditUser = (user) => {
+        setActionModalUser("UPDATE");
+        setDataModalUser(user);
+        setIsShowModalUser(true);
     }
 
     return (
@@ -61,7 +82,7 @@ export const Users = (props) => {
                         </div>
                         <div className='actions'>
                             <button className='btn btn-success'>Refresh</button>
-                            <button className='btn btn-primary'>Add new user</button>
+                            <button className='btn btn-primary' onClick={() => { setIsShowModalUser(true); setActionModalUser("CREATE") }}>Add new user</button>
                         </div>
                     </div>
                     <div className='user-body'>
@@ -82,13 +103,15 @@ export const Users = (props) => {
                                         {listUsers.map((item, index) => {
                                             return (
                                                 <tr key={`row-${index}`}>
-                                                    <td>{index + 1}</td>
+                                                    <td>{(currentPage - 1) * currentLimit + index + 1}</td>
                                                     <td>{item.id}</td>
                                                     <td>{item.email}</td>
                                                     <td>{item.username}</td>
                                                     <td>{item.Group ? item.Group.name : ''}</td>
                                                     <td>
-                                                        <button className='btn btn-warning mx-3'>Edit</button>
+                                                        <button className='btn btn-warning mx-3'
+                                                            onClick={() => handleEditUser(item)}
+                                                        >Edit</button>
                                                         <button className='btn btn-danger'
                                                             onClick={() => handleDeleteUser(item)}
                                                         >Delete</button>
@@ -137,6 +160,12 @@ export const Users = (props) => {
                 handleClose={handleClose}
                 confirmDeleteUser={confirmDeleteUser}
                 dataModal={dataModal}
+            />
+            <ModalUser
+                onHide={onHideModalUser}
+                show={isShowModalUser}
+                action={actionModalUser}
+                dataModalUser={dataModalUser}
             />
         </>
     )
