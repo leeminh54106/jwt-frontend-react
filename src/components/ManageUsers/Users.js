@@ -1,10 +1,11 @@
 import ReactPaginate from 'react-paginate';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './Users.scss';
 import { fetchAllUser, deleteUser } from '../../services/userService';
 import { toast } from 'react-toastify';
 import { ModalDelete } from './ModalDelete';
 import { ModalUser } from './ModalUser';
+
 
 export const Users = (props) => {
     const [listUsers, setListUsers] = useState([]);
@@ -23,13 +24,17 @@ export const Users = (props) => {
 
     useEffect(() => {
         fetchUsers();
+
     }, [currentPage]);
 
+
     const fetchUsers = async () => {
+
+
         let response = await fetchAllUser(currentPage, currentLimit);
-        if (response && response.data && response.data.EC === 0) {
-            setListUsers(response.data.DT.users);
-            setTotalPages(response.data.DT.totalPages);
+        if (response && response && response.EC === 0) {
+            setListUsers(response.DT.users);
+            setTotalPages(response.DT.totalPages);
         }
     };
 
@@ -51,12 +56,12 @@ export const Users = (props) => {
 
     const confirmDeleteUser = async () => {
         let response = await deleteUser(dataModal);
-        if (response && response.data.EC === 0) {
-            toast.success(response.data.EM);
+        if (response && response.EC === 0) {
+            toast.success(response.EM);
             await fetchUsers();
             setIsShowModalDelete(false);
         } else {
-            toast.error(response.data.EM);
+            toast.error(response.EM);
         }
     }
 
@@ -71,18 +76,28 @@ export const Users = (props) => {
         setDataModalUser(user);
         setIsShowModalUser(true);
     }
+    const handleRefresh = async () => {
+        await fetchUsers();
+    }
 
     return (
         <>
             <div className='container'>
                 <div className='manage-users-container'>
-                    <div className='user-header'>
+                    <div className='user-header mt-3'>
                         <div>
-                            <h3>Table users</h3>
+                            <h3>Manage Users</h3>
                         </div>
-                        <div className='actions'>
-                            <button className='btn btn-success'>Refresh</button>
-                            <button className='btn btn-primary' onClick={() => { setIsShowModalUser(true); setActionModalUser("CREATE") }}>Add new user</button>
+                        <div className='actions my-3'>
+                            <button
+                                className='btn btn-success refresh'
+                                onClick={() => handleRefresh()}>
+                                <i className="fa fa-refresh"></i>Refresh
+                            </button>
+                            <button className='btn btn-primary'
+                                onClick={() => { setIsShowModalUser(true); setActionModalUser("CREATE") }}>
+                                <i className="fa fa-plus-circle"></i>
+                                Add new user</button>
                         </div>
                     </div>
                     <div className='user-body'>
@@ -109,12 +124,14 @@ export const Users = (props) => {
                                                     <td>{item.username}</td>
                                                     <td>{item.Group ? item.Group.name : ''}</td>
                                                     <td>
-                                                        <button className='btn btn-warning mx-3'
+                                                        <span className='edit'
+                                                            title='Edit'
                                                             onClick={() => handleEditUser(item)}
-                                                        >Edit</button>
-                                                        <button className='btn btn-danger'
+                                                        ><i className="fa fa-pencil-square-o" ></i></span>
+                                                        <span className='delete'
+                                                            title='Delete'
                                                             onClick={() => handleDeleteUser(item)}
-                                                        >Delete</button>
+                                                        ><i className="fa fa-trash"></i></span>
                                                     </td>
                                                 </tr>
                                             )
@@ -153,7 +170,7 @@ export const Users = (props) => {
                         </div>
                     }
                 </div>
-            </div>
+            </div >
 
             <ModalDelete
                 show={isShowModalDelete}

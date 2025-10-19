@@ -5,3 +5,24 @@
         }
     }
 }
+.manage-users-container{
+    i {
+        padding-right: 7px;
+    }
+    .actions{
+        .refresh{
+             margin-right: 10px;
+        }
+    }
+    .user-body{
+        .edit{
+            color: orange;
+            cursor: pointer;
+            padding-right: 5px;
+        }
+        .delete{
+            color: red;
+            cursor: pointer;
+        }
+    }
+}
