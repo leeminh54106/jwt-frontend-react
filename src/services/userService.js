@@ -31,3 +31,7 @@ export const createNewUser = (userData) => {
 export const updateCurrentUser = (userData) => {
     return axios.put("/api/v1/user/update", { ...userData });
 }
+
+export const getUserAccount = () => {
+    return axios.get(`/api/v1/account`);
+}

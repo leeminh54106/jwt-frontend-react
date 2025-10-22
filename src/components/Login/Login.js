@@ -42,7 +42,8 @@ function Login(props) {
                 account: { groupWithRoles, email, username }
             }
 
-            sessionStorage.setItem('account', JSON.stringify(data));
+            // sessionStorage.setItem('account', JSON.stringify(data));
+            localStorage.setItem('jwt', token);
             loginContext(data);
 
             history.push('/users');
@@ -63,13 +64,13 @@ function Login(props) {
         }
     }
 
-    useEffect(() => {
-        let session = sessionStorage.getItem('account');
-        if (session) {
-            history.push("/");
-            window.location.reload();
-        }
-    }, []);
+    // useEffect(() => {
+    //     let session = sessionStorage.getItem('account');
+    //     if (session) {
+    //         history.push("/");
+    //         window.location.reload();
+    //     }
+    // }, []);
     return (
         <div className='login-container'>
             <div className='container'>
