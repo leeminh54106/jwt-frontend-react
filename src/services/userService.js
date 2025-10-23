@@ -35,3 +35,7 @@ export const updateCurrentUser = (userData) => {
 export const getUserAccount = () => {
     return axios.get(`/api/v1/account`);
 }
+
+export const logoutUser = () => {
+    return axios.post(`/api/v1/logout`);
+}
