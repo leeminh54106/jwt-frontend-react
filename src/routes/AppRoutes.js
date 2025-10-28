@@ -6,6 +6,9 @@ import Login from '../components/Login/Login';
 import { Users } from '../components/ManageUsers/Users';
 import Register from '../components/Register/Register';
 import { PrivateRoutes } from "./PrivateRoutes";
+import Role from "../components/Role/Role";
+import GroupRole from "../components/GroupRole/GroupRole";
+
 
 export const AppRoutes = (props) => {
     return (
@@ -18,6 +21,10 @@ export const AppRoutes = (props) => {
                     <Users />
                 </Route> */}
                 <PrivateRoutes path='/users' component={Users} />
+                {/* <PrivateRoutes path='/projects' component={Project} /> */}
+                <PrivateRoutes path='/roles' component={Role} />
+                <PrivateRoutes path='/group-role' component={GroupRole} />
+
                 <Route path="/login">
                     <Login />
                 </Route>

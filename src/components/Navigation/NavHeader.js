@@ -64,6 +64,8 @@ const NavHeader = (props) => {
                                 <Nav className="me-auto">
                                     <Nav.Link as={NavLink} to="/" exact>Home</Nav.Link>
                                     <Nav.Link as={NavLink} to="/users">Users</Nav.Link>
+                                    <Nav.Link as={NavLink} to="/roles">Roles</Nav.Link>
+                                    <Nav.Link as={NavLink} to="/group-role">Group-Role</Nav.Link>
                                     <Nav.Link as={NavLink} to="/projects">Projects</Nav.Link>
                                     <Nav.Link as={NavLink} to="/about">About</Nav.Link>
 
