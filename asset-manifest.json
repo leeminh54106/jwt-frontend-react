@@ -1,0 +1,27 @@
+{
+  "files": {
+    "main.css": "/jwt-frontend-react/static/css/main.3897f8e9.chunk.css",
+    "main.js": "/jwt-frontend-react/static/js/main.d247e6ca.chunk.js",
+    "main.js.map": "/jwt-frontend-react/static/js/main.d247e6ca.chunk.js.map",
+    "runtime-main.js": "/jwt-frontend-react/static/js/runtime-main.32f65827.js",
+    "runtime-main.js.map": "/jwt-frontend-react/static/js/runtime-main.32f65827.js.map",
+    "static/css/2.ee1b48d2.chunk.css": "/jwt-frontend-react/static/css/2.ee1b48d2.chunk.css",
+    "static/js/2.c7cb104b.chunk.js": "/jwt-frontend-react/static/js/2.c7cb104b.chunk.js",
+    "static/js/2.c7cb104b.chunk.js.map": "/jwt-frontend-react/static/js/2.c7cb104b.chunk.js.map",
+    "static/js/3.f3ae440b.chunk.js": "/jwt-frontend-react/static/js/3.f3ae440b.chunk.js",
+    "static/js/3.f3ae440b.chunk.js.map": "/jwt-frontend-react/static/js/3.f3ae440b.chunk.js.map",
+    "index.html": "/jwt-frontend-react/index.html",
+    "static/css/2.ee1b48d2.chunk.css.map": "/jwt-frontend-react/static/css/2.ee1b48d2.chunk.css.map",
+    "static/css/main.3897f8e9.chunk.css.map": "/jwt-frontend-react/static/css/main.3897f8e9.chunk.css.map",
+    "static/js/2.c7cb104b.chunk.js.LICENSE.txt": "/jwt-frontend-react/static/js/2.c7cb104b.chunk.js.LICENSE.txt",
+    "static/media/font-awesome.min.css": "/jwt-frontend-react/static/media/fontawesome-webfont.f691f37e.woff",
+    "static/media/logo.958e7d84.svg": "/jwt-frontend-react/static/media/logo.958e7d84.svg"
+  },
+  "entrypoints": [
+    "static/js/runtime-main.32f65827.js",
+    "static/css/2.ee1b48d2.chunk.css",
+    "static/js/2.c7cb104b.chunk.js",
+    "static/css/main.3897f8e9.chunk.css",
+    "static/js/main.d247e6ca.chunk.js"
+  ]
+}
