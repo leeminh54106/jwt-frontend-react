@@ -1,7 +1,7 @@
 import './GroupRole.scss';
 import { useState, useEffect } from 'react';
 import { fetchGroup } from '../../services/userService';
-import { fetchAllRole, fetchRolesByGroup } from '../../services/roleService';
+import { fetchAllRole, fetchRolesByGroup, assignRolesToGroup } from '../../services/roleService';
 import _, { groupBy } from "lodash";
 import { toast } from 'react-toastify';
 
@@ -19,6 +19,7 @@ const GroupRole = () => {
 
     const getGroups = async () => {
         let res = await fetchGroup();
+        console.log("userGroups data:", res);
         if (res && res.EC === 0) {
             setUserGroups(res.DT);
         } else {
@@ -71,6 +72,29 @@ const GroupRole = () => {
         setAssignRolesByGroup(_assignRolesByGroup);
     }
 
+    const buildDataToSave = () => {
+        let result = {};
+        const _assignRolesByGroup = _.cloneDeep(assignRolesByGroup);
+        result.groupId = selectGroup;
+        let groupRolesFilter = _assignRolesByGroup.filter(item => item.isAssigned === true);
+        let finalGroupRoles = groupRolesFilter.map(item => {
+            let data = { groupId: +selectGroup, roleId: +item.id };
+            return data;
+        })
+        result.groupRoles = finalGroupRoles;
+        return result;
+    }
+
+    const handleSave = async () => {
+        let data = buildDataToSave();
+        let res = await assignRolesToGroup(data);
+        if (res && res.EC === 0) {
+            toast.success(res.EM);
+        } else {
+            toast.error(res.EM);
+        }
+    }
+
     return (
         <div className='group-role-container'>
             <div className='container'>
@@ -85,6 +109,7 @@ const GroupRole = () => {
                                 <option value="">Please select your group</option>
                                 {userGroups.length > 0 &&
                                     userGroups.map((item, index) => {
+                                        console.log("item,index >>>", item, index);
                                         return (
                                             <option key={`group-${index}`} value={item.id}>{item.name}</option>
                                         )
@@ -118,7 +143,7 @@ const GroupRole = () => {
                                     })
                                 }
                                 <div className='mt-3'>
-                                    <button className='btn btn-warning'>Save</button>
+                                    <button className='btn btn-warning' onClick={() => handleSave()}>Save</button>
                                 </div>
                             </div>
                         }

@@ -33,7 +33,7 @@ const NavHeader = (props) => {
             toast.error(data.EM);
         }
     }
-    if (user && user.isAuthenticated === true || location.pathname === '/') {
+    if (user && user.isAuthenticated === true || location.pathname === '/' || location.pathname === '/about') {
         return (
             <>
                 {/* <div>
@@ -49,13 +49,13 @@ const NavHeader = (props) => {
                 <div className='nav-header'>
                     <Navbar expand="lg" className="bg-body-tertiary" bg='header'>
                         <Container>
-                            <Navbar.Brand href="#home">
+                            <Navbar.Brand>
                                 <img
                                     src={logo}
-                                    width="30"
-                                    height="30"
+                                    width="50"
+                                    height="50"
                                     className="d-inline-block align-top"
-                                // alt="React Bootstrap logo"
+                                    alt="React Bootstrap logo"
                                 />
                                 <span className="react-text">React</span>
                             </Navbar.Brand>

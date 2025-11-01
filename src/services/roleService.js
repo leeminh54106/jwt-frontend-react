@@ -15,3 +15,7 @@ export const deleteRole = (roles) => {
 export const fetchRolesByGroup = (groupId) => {
     return axios.get(`/api/v1/role/by-group/${groupId}`);
 }
+
+export const assignRolesToGroup = (data) => {
+    return axios.post('/api/v1/role/assign-to-group', { data });
+}
